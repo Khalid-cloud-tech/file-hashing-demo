@@ -1,0 +1,1 @@
+Integrity checking starts with comparing content digests.

@@ -1,0 +1,1 @@
+Binary reads preserve the exact bytes that are hashed.
