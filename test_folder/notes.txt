@@ -1,1 +1,1 @@
-Integrity checking starts with comparing content digests.
+This file is for the Week 2 integrity monitor demo.

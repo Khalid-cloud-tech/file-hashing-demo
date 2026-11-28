@@ -1,1 +1,1 @@
-Hashes summarize file contents in a fixed-size value.
+A new file can be detected as added.
