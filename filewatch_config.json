@@ -1,0 +1,6 @@
+{
+  "ignore_patterns": [
+    "*.tmp",
+    ".git"
+  ]
+}
