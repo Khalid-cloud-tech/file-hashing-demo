@@ -1,9 +1,12 @@
 import json
+from datetime import datetime
 
 from hash_files import (
     build_snapshot,
     compare_snapshots,
     load_baseline,
+    parse_log,
+    render_markdown_report,
     save_baseline,
 )
 
@@ -65,3 +68,33 @@ def test_deleted_file_is_reported():
     assert changes["added"] == []
     assert changes["modified"] == []
     assert changes["deleted"] == ["gone.txt"]
+
+
+def test_parse_log_extracts_change_and_error_events(tmp_path):
+    log_file = tmp_path / "filewatch.log"
+    log_file.write_text(
+        "2026-11-28 10:12:13,456 INFO Modified file: notes.txt\n"
+        "2026-11-28 10:12:15,000 WARNING Unable to scan locked.txt: access denied\n"
+        "2026-11-28 10:12:16,000 INFO Monitor stopped by user\n",
+        encoding="utf-8",
+    )
+
+    events = parse_log(log_file)
+
+    assert [event["type"] for event in events] == ["modified", "error"]
+    assert events[0]["path"] == "notes.txt"
+
+
+def test_markdown_report_includes_event_summary():
+    events = [{
+        "timestamp": datetime(2026, 11, 28, 10, 12, 13),
+        "type": "added",
+        "path": "new.txt",
+        "level": "INFO",
+        "message": "Added file: new.txt",
+    }]
+
+    report = render_markdown_report(events)
+
+    assert "Added: 1" in report
+    assert "new.txt" in report
